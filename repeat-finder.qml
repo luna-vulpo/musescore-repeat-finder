@@ -60,7 +60,7 @@ MuseScore {
         "Apply selected": "Zastosuj zaznaczone",
         "Close": "Zamknij"
     })
-    function T(s, a1, a2) {
+    function tx(s, a1, a2) {
         var r = (pl && plText[s] !== undefined) ? plText[s] : s
         if (a1 !== undefined) r = r.replace("%1", a1)
         if (a2 !== undefined) r = r.replace("%2", a2)
@@ -253,21 +253,21 @@ MuseScore {
     function describe() {
         for (var k = 0; k < cands.length; k++) {
             var c = cands[k], r = copyRange(c)
-            c.label = (c.kind === "rep" ? T("|: ") : T("|: with voltas: "))
-                + T("bars ") + (c.a + 1) + "–" + (c.a + c.L)
-                + T(" = bars ") + (r[0] + 1) + "–" + r[1]
-                + (c.kind === "volta" ? T(", 1st ending: ") + (c.a + c.L + 1) + "–" + (c.a + c.L + c.e) : "")
-                + "  (−" + c.saves + T(" bars)")
+            c.label = (c.kind === "rep" ? tx("|: ") : tx("|: with voltas: "))
+                + tx("bars ") + (c.a + 1) + "–" + (c.a + c.L)
+                + tx(" = bars ") + (r[0] + 1) + "–" + r[1]
+                + (c.kind === "volta" ? tx(", 1st ending: ") + (c.a + c.L + 1) + "–" + (c.a + c.L + c.e) : "")
+                + "  (−" + c.saves + tx(" bars)")
             var w = []
             var ld = lyricsDiffer(c)
-            if (ld) w.push(T("lyrics will move to the next verse line (%1 syllables)", ld))
+            if (ld) w.push(tx("lyrics will move to the next verse line (%1 syllables)", ld))
             var an = hasAnnotations(r[0], r[1])
-            if (an) w.push(T("WARNING: %1 markings (dynamics, texts) in the removed copy will be lost", an))
+            if (an) w.push(tx("WARNING: %1 markings (dynamics, texts) in the removed copy will be lost", an))
             c.warn = w.join("; ")
         }
-        info = cands.length ? T("Found %1 proposals. Uncheck the ones you do not want.", cands.length)
-                            : T("No repeated passages found.")
-        if (spanErrors) info += "\n" + T("WARNING: could not read %1 slurs/lines – check the result.", spanErrors)
+        info = cands.length ? tx("Found %1 proposals. Uncheck the ones you do not want.", cands.length)
+                            : tx("No repeated passages found.")
+        if (spanErrors) info += "\n" + tx("WARNING: could not read %1 slurs/lines – check the result.", spanErrors)
         list.model = cands.length; list.model = cands
     }
 
@@ -336,7 +336,7 @@ MuseScore {
     }
     function apply() {
         var chosen = cands.filter(function (c) { return c.on })
-        if (!chosen.length) { info = T("Nothing selected."); return }
+        if (!chosen.length) { info = tx("Nothing selected."); return }
         curScore.startCmd()
         // from the end, so earlier bar indices do not shift
         for (var k = chosen.length - 1; k >= 0; k--) {
@@ -359,24 +359,24 @@ MuseScore {
                     addVolta(v1, cc.e, 1); nv++
                     if (len2 > 0) { addVolta(v2, len2, 2); nv++ }
                 } catch (e) {
-                    errs.push(T("bars ") + (v1 + 1) + "–" + (v2 + cc.e) + ": " + e)
+                    errs.push(tx("bars ") + (v1 + 1) + "–" + (v2 + cc.e) + ": " + e)
                 }
             }
             removed += cc.L
         }
         curScore.endCmd()
-        info = T("Done: removed %1 bars, added %2 voltas. Undo: Ctrl+Z.", removed, nv)
-            + (errs.length ? "\n" + T("Could not add voltas – add them from the palette:") + "\n" + errs.join("\n") : "")
+        info = tx("Done: removed %1 bars, added %2 voltas. Undo: Ctrl+Z.", removed, nv)
+            + (errs.length ? "\n" + tx("Could not add voltas – add them from the palette:") + "\n" + errs.join("\n") : "")
         cands = []; list.model = []
     }
 
     ColumnLayout {
         anchors.fill: parent; anchors.margins: 10; spacing: 8
         RowLayout {
-            Button { text: T("Find repeats"); onClicked: analyze() }
-            Button { text: T("Apply selected"); enabled: cands.length > 0; onClicked: apply() }
+            Button { text: tx("Find repeats"); onClicked: analyze() }
+            Button { text: tx("Apply selected"); enabled: cands.length > 0; onClicked: apply() }
             Item { Layout.fillWidth: true }
-            Button { text: T("Close"); onClicked: quit() }
+            Button { text: tx("Close"); onClicked: quit() }
         }
         Label { text: info; wrapMode: Text.Wrap; Layout.fillWidth: true }
         ListView {
