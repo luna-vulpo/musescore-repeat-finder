@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat Finder – MuseScore plugin</title>
+<meta name="description" content="MuseScore Studio 4 plugin that finds repeated passages and rewrites them with repeats and 1st/2nd endings.">
+<link rel="icon" href="images/thumbnail.png">
+<style>
+:root{--bg:#f6f1e7;--fg:#26221d;--muted:#6b6257;--card:#fffdf8;--line:#e2d9c8;--acc:#c2410c;--code:#efe7d8}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1916;--fg:#ece6dc;--muted:#a79d90;--card:#24211d;--line:#3a352e;--acc:#f0844f;--code:#2e2a24}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header img{width:192px;border-radius:10px;border:1px solid var(--line)}
+h1{margin:0;font-size:2.1rem}
+h2{margin-top:2.4em;border-bottom:1px solid var(--line);padding-bottom:.2em}
+.lead{color:var(--muted);margin:.3em 0 0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-block;padding:8px 16px;border-radius:8px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:600}
+.btn.primary{background:var(--acc);color:#fff}
+figure{margin:16px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+figure img{width:100%;height:auto;display:block}
+figcaption{color:#555;font-size:.9rem;text-align:center;margin-top:6px}
+code,pre{background:var(--code);border-radius:6px;font:.92em ui-monospace,Menlo,Consolas,monospace}
+code{padding:1px 5px}
+pre{padding:12px;overflow-x:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.card h3{margin:.2em 0;font-size:1.05rem}
+.card p{margin:.3em 0;color:var(--muted);font-size:.95rem}
+ol li,ul li{margin:.25em 0}
+a{color:var(--acc)}
+footer{margin-top:48px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="images/thumbnail.png" alt="Repeat Finder icon: staff with repeat barlines and 1st/2nd endings">
+  <div>
+    <h1>Repeat Finder</h1>
+    <p class="lead">A MuseScore Studio 4 plugin that finds repeated passages and rewrites them with repeats and 1st/2nd endings, so your score gets shorter.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/luna-vulpo/musescore-repeat-finder/releases/latest">Download</a>
+      <a class="btn" href="https://github.com/luna-vulpo/musescore-repeat-finder">Source code</a>
+      <a class="btn" href="examples/before.musicxml" download>Demo score</a>
+    </div>
+  </div>
+</header>
+
+<h2 id="demo">Demo</h2>
+<p>An 8-bar song where bars 5–7 repeat bars 1–3 with a second verse:</p>
+<pre>A B C D A B C E   →   |: A B C [1. D] :| [2. E]</pre>
+<figure>
+  <img src="images/before.png" alt="Score before: 8 bars, the second verse written out in bars 5 to 8">
+  <figcaption>Before – 8 bars</figcaption>
+</figure>
+<figure>
+  <img src="images/after.png" alt="Score after: 5 bars with a repeat, 1st and 2nd endings, and the second verse as a second lyrics line">
+  <figcaption>After – 5 bars. The second verse moved under the first copy.</figcaption>
+</figure>
+<p><strong>Try it yourself:</strong> download <a href="examples/before.musicxml" download>before.musicxml</a>, open it in MuseScore, run Repeat Finder, and compare with <a href="examples/after.musicxml" download>after.musicxml</a>.</p>
+
+<h2 id="features">Features</h2>
+<div class="cards">
+  <div class="card"><h3>Repeats and voltas</h3><p><code>X X</code> → <code>|: X :|</code> and <code>X Y X Z</code> → <code>|: X [1. Y] :| [2. Z]</code>. Barlines and endings are added for you.</p></div>
+  <div class="card"><h3>Lyrics kept</h3><p>Different words in the second copy move to the next verse line under the first copy.</p></div>
+  <div class="card"><h3>Piano ready</h3><p>Compares pitch, rhythm and ties on every staff and voice.</p></div>
+  <div class="card"><h3>Review first</h3><p>See the list of proposals, uncheck what you don't want, then apply.</p></div>
+  <div class="card"><h3>One undo</h3><p>The whole change is a single step – Ctrl+Z restores the original.</p></div>
+  <div class="card"><h3>English &amp; Polish</h3><p>The interface follows your system language.</p></div>
+</div>
+
+<h2 id="install">Installation</h2>
+<ol>
+  <li>Download <code>repeat-finder-&lt;version&gt;.zip</code> from <a href="https://github.com/luna-vulpo/musescore-repeat-finder/releases/latest">Releases</a>.</li>
+  <li>Unzip it into your plugins folder, e.g. <code>Documents/MuseScore4/Plugins/</code>.</li>
+  <li>In MuseScore: <strong>Plugins → Manage plugins</strong>, enable <strong>Repeat Finder</strong>.</li>
+</ol>
+<p>Requires MuseScore Studio 4.4 or later. Tested on 4.7.7.</p>
+
+<h2 id="usage">Usage</h2>
+<ol>
+  <li>Open a score. Work on a copy the first time.</li>
+  <li><strong>Plugins → Composing/arranging tools → Repeat Finder</strong>.</li>
+  <li>Click <strong>Find repeats</strong>. Each proposal shows the bars, the 1st ending and how many bars it saves.</li>
+  <li>Uncheck proposals you don't want, then click <strong>Apply selected</strong>.</li>
+</ol>
+
+<h2 id="rules">What is compared, what is skipped</h2>
+<p>Two bars are equal when every chord and rest on every staff and voice has the same pitch, duration and ties. Lyrics, dynamics and articulation are not compared.</p>
+<p>A passage is <strong>skipped</strong> when:</p>
+<ul>
+  <li>a tie, slur, hairpin or pedal line crosses a repeat or volta boundary, or lies in the copy that would be removed;</li>
+  <li>the key or time signature changes inside it;</li>
+  <li>it already has repeat barlines;</li>
+  <li>it contains only rests (e.g. empty bars at the end of the score).</li>
+</ul>
+<p>If the removed copy has dynamics or text markings, you get a warning before applying.</p>
+
+<h2 id="limits">Not supported yet</h2>
+<p>D.C., D.S., Coda, Fine and nested repeats. Ideas and bug reports: <a href="https://github.com/luna-vulpo/musescore-repeat-finder/issues">GitHub Issues</a>.</p>
+
+<h2 id="pl">Po polsku</h2>
+<p>Wtyczka do MuseScore Studio 4. Znajduje powtórzone fragmenty i zapisuje je repetycjami z woltami 1. i 2. Tekst drugiej zwrotki przenosi do kolejnego wiersza pod pierwszą kopią. Całą zmianę cofa jedno Ctrl+Z. Gdy system działa po polsku, interfejs też jest po polsku. Opis w języku polskim jest w <a href="https://github.com/luna-vulpo/musescore-repeat-finder#polski">README</a>.</p>
+
+<footer>
+  Repeat Finder · <a href="https://github.com/luna-vulpo/musescore-repeat-finder/blob/main/CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/luna-vulpo/musescore-repeat-finder/blob/main/LICENSE">License: GPL-3.0</a> · © 2026 luna-vulpo
+</footer>
+</main>
+</body>
+</html>

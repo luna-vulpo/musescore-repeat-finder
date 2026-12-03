@@ -7,7 +7,23 @@ Finds repeated passages in a score and rewrites them with repeat barlines and
 A B C D A B C E   →   |: A B C [1. D] :| [2. E]
 ```
 
+**[Documentation & demo](https://luna-vulpo.github.io/musescore-repeat-finder/)** ·
+[Download](https://github.com/luna-vulpo/musescore-repeat-finder/releases/latest) ·
+[Changelog](CHANGELOG.md) · [License (GPL-3.0)](LICENSE) ·
 [Polski opis poniżej](#polski)
+
+## Screenshots
+
+Before – 8 bars:
+
+![Score before: 8 bars, second verse written out](docs/images/before.png)
+
+After – 5 bars, with repeat, 1st/2nd endings and the second verse moved under the first copy:
+
+![Score after: 5 bars with repeat and voltas](docs/images/after.png)
+
+Try it: open [`docs/examples/before.musicxml`](docs/examples/before.musicxml)
+in MuseScore and run the plugin.
 
 ## Features
 
